@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About the Team</title>
+  <style>
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html,body { height:100%; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      min-height: 100vh;
+      background: url('imagenes/videoframe_21966.png') center center fixed no-repeat;
+      background-size: cover;   
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 2rem;
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      position: relative;
+      z-index: 1100;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .menu-btn {
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 1500;
+      background: none;
+      border: none;
+    }
+    .menu-btn span {
+      height: 4px;
+      width: 100%;
+      background: white;
+      border-radius: 3px;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .menu-btn.open span:nth-child(1) {
+      transform: rotate(45deg) translate(6px,6px);
+    }
+    .menu-btn.open span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu-btn.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px,-7px);
+    }
+
+    nav {
+      position: absolute;
+      top: 70px;
+      right: 2rem;
+      min-width: 220px;
+      background: rgba(0,0,0,0.55);
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      z-index: 1200;
+
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    nav.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    nav a,
+    nav button.music-btn {
+      color: white;
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      transition: background .2s ease, color .2s ease;
+      text-align: left;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    nav a:hover,
+    nav button.music-btn:hover {
+      background: rgba(255,255,255,0.08);
+      color: #ff80bf;
+    }
+
+    .intro {
+      max-width: 700px;
+      text-align: center;
+      font-size: 1.05rem;
+      margin: 1rem auto 1.8rem;
+      opacity: 0.95;
+      padding: 0 1rem;
+    }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      width: 92%;
+      max-width: 1400px;
+      margin-bottom: 3rem;
+      align-items: stretch;
+      margin-top: 5rem; 
+      transform: scale(0.9); 
+    }
+
+    .card {
+      position: relative;
+      border-radius: 18px;
+      padding: 4px;
+      background: linear-gradient(270deg, #ff0080, #7928ca, #2af598, #ff8c00);
+      background-size: 300% 300%;
+      animation: gradientMove 6s linear infinite;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-inner {
+      position: relative;
+      border-radius: 15px;
+      padding: 1.4rem;
+      text-align: center;
+      overflow: hidden;
+      transition: transform 0.26s ease;
+      background: rgba(0,0,0,0.65);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .card-inner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      background: linear-gradient(270deg, #ff0080, #7928ca, #2af598, #ff8c00);
+      background-size: 300% 300%;
+      animation: gradientMove 8s linear infinite;
+      z-index: 0;
+    }
+
+    .card-inner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 15px;
+      background: rgba(0,0,0,0.65);
+      z-index: 1;
+    }
+
+    .card-inner > * { position: relative; z-index: 2; }
+
+    .card:hover .card-inner { transform: scale(1.02); }
+
+    .card img {
+      width: 110px;  
+      height: 110px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 0.9rem;
+      border: 3px solid rgba(255,255,255,0.6);
+      flex-shrink: 0;
+    }
+
+    .card h2 { font-size: 1.1rem; margin-bottom: .25rem; }
+    .card p.role { color: #ff80bf; margin-bottom: .45rem; font-weight: 600; }
+    .card p { font-size: .9rem; opacity: .92; line-height: 1.4; }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==== RESPONSIVE ==== */
+    @media (max-width: 1024px) {
+      .team { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .team { grid-template-columns: 1fr; gap: 1.25rem; padding: 0 1rem; }
+      header { padding: 1rem; }
+      header h1 { font-size: 1.4rem; }
+      .menu-btn { right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>MAS QUE COLEGAS , SOMOS FAMALIA</h1>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" title="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav id="menu" aria-hidden="true">
+    <a href="http://127.0.0.1:5500/2pagina1.html">PAGINA PRINCIPAL</a>
+    <a href="http://127.0.0.1:5500/2pagina3.html">JUEGOS</a>
+    <a href="http://127.0.0.1:5500/2pagina4.html">INTEGRANTES</a>
+     <a href="http://127.0.0.1:5500/index.html">MAQUETA</a>
+     <a href="http://127.0.0.1:5500/3.html">Juegos</a>
+    <button class="music-btn" id="music-btn">MUSICALIBRE</button>
+  </nav>
+
+  <p class="intro">
+    SOMOS UN GRUPO DINAMICO,CADA UNO TIENE UNA PASION E INSPIRACION
+    INDIVIDUAL POR LA SOLUCION DE PROBLEMAS A TRAVEZ DE LA PROGRAMACION.
+  </p>
+
+ 
+  <section class="team" aria-label="Team">
+    <div class="card">
+      <div class="card-inner">
+        <img src="imagenes/mifoto.jpg" alt="Leslie">
+        <h2>CUDROS YARANGA JESUS</h2>
+        <p class="role">DWS</p>
+        <p>ESPECIALISTA EN MEJORAR PROGRAMAS DE HTML,CSS Y JAVASCRIP.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-inner">
+        <img src="imagenes/henry.jpg" alt="Michael">
+        <h2>DIAZ TASAYCO HENRY</h2>
+        <p class="role">DW Y PAYTON</p>
+        <p>RESUELVE PROBLEMAS DE ESTANCAMIENTO DE PROGRAMAS Y ACTUALIZACIONES DE LAS MISMAS.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-inner">
+        <img src="imagenes/OIP.webp" alt="Sofia">
+        <h2>SALCEDO VEGA ANDRES</h2>
+        <p class="role">HABILIDAD POKEMON DESCONOCIDA</p>
+        <p>es el que genera listados o bocetos de las programaciones a realizar </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-inner">
+        <img src="imagenes/OIP (1).webp" alt="David">
+        <h2>SAIRITUPA MENDOZA LINDER</h2>
+        <p class="role">FINANCIADOR DE PROYECTOS</p>
+        <p>ES CONOCIDO COMO EL DONATELO, UN PERSONAJE LEGENDARIO QUE SE DESTACA POR TENER LAS FIJAS DE BETANO. APUESTA SUPUESTAMENTE A FIJAS Y HACE COMBINADAS, PERO SIEMPRE TERMINA PERDIENDO. A PESAR DE SU PASIÓN Y DEDICACIÓN, LA SUERTE NO ESTÁ SIEMPRE DE SU LADO, LO QUE LE HA VALIDO UNA FAMA INCONFUNDIBLE EN EL MUNDO DE LAS APUESTAS.</p>
+      </div>
+    </div>
+  </section>
+
+  <audio id="bg-music" loop>
+    <source src="imagenes/musicadefondo.mp3" type="audio/mp3">
+    Tu navegador no soporta el audio.
+  </audio>
+
+  <script>
+
+    const menu = document.getElementById('menu');
+    const btn  = document.getElementById('menuBtn');
+
+    function setMenuOpen(open) {
+      if (open) {
+        menu.classList.add('open');
+        menu.setAttribute('aria-hidden','false');
+        btn.setAttribute('aria-expanded','true');
+        btn.classList.add('open');
+      } else {
+        menu.classList.remove('open');
+        menu.setAttribute('aria-hidden','true');
+        btn.setAttribute('aria-expanded','false');
+        btn.classList.remove('open');
+      }
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(!menu.classList.contains('open'));
+    });
+
+   
+    document.addEventListener('click', (e) => {
+      if (!menu.contains(e.target) && !btn.contains(e.target)) setMenuOpen(false);
+    });
+
+    
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+
+   
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
+
+    
+    const music = document.getElementById("bg-music");
+    const musicBtn = document.getElementById("music-btn");
+    let playing = false;
+
+    musicBtn.addEventListener("click", (e) => {
+      e.stopPropagation(); 
+      if (!playing) {
+        music.play();
+        musicBtn.textContent = "Pause Music";
+        playing = true;
+      } else {
+        music.pause();
+        musicBtn.textContent = "Play Music";
+        playing = false;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto Juegos y Música</title>
+  <style>
+    /* 🎨 --- ESTILOS BASE --- */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a40, #000000);
+      color: white;
+      display: flex;
+      flex-direction: column;
+    }
+    .header {
+      width: 100%;
+      text-align: center;
+      padding: 20px;
+      font-size: 26px;
+      font-weight: bold;
+      background: #000;
+      border: 2px solid;
+      border-image: linear-gradient(90deg, cyan, magenta, yellow, cyan) 1;
+      animation: glow 6s linear infinite;
+      box-sizing: border-box;
+    }
+    .header-text {
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px black;
+    }
+    @keyframes glow {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 250px;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid;
+      border-image: linear-gradient(90deg, cyan, magenta, yellow, cyan) 1;
+      animation: glow 6s linear infinite;
+      box-sizing: border-box;
+    }
+    .sidebar-header {
+      text-align: center;
+      padding: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px black;
+    }
+    .menu, .submenu {
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      gap: 10px;
+    }
+    .menu button, .submenu button, .menu a button {
+      background: linear-gradient(145deg, #111, #222);
+      color: white;
+      border: 2px solid;
+      border-image: linear-gradient(90deg, cyan, magenta, yellow, cyan) 1;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+      border-radius: 8px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .menu button:hover, .submenu button:hover {
+      transform: scale(1.08);
+      background: linear-gradient(145deg, #222, #333);
+    }
+    .sidebar-footer {
+      padding: 15px;
+    }
+    .sidebar-footer button {
+      width: 100%;
+      background: linear-gradient(145deg, #111, #222);
+      color: white;
+      border: 2px solid;
+      border-image: linear-gradient(90deg, cyan, magenta, yellow, cyan) 1;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .juego-detalle {
+      display: flex;
+      align-items: flex-start;
+      gap: 40px;
+      margin: 40px auto;
+      max-width: 1100px;
+      flex-wrap: wrap; /* ayuda en pantallas medianas */
+    }
+    .juego-img {
+      flex: 1;
+      text-align: center;
+    }
+    .juego-img img {
+      width: 380px;
+      height: 650px; /* altura fija en escritorio */
+      object-fit: contain; /* mantiene proporciones */
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(255,255,255,0.3);
+      display: block;
+      margin: 0 auto;
+    }
+    .estrellas {
+      font-size: 20px;
+      color: gold;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .juego-texto {
+      flex: 1;
+      margin-top: 0;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(255,255,255,0.3);
+      padding: 20px;
+      background: rgba(0,0,0,0.5);
+      min-width: 300px;
+    }
+    .juego-texto h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, #ff00ff, #00ffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      -webkit-text-stroke: 1px black;
+    }
+    /* 🎵 --- MÚSICA --- */
+    .musica-detalle {
+      text-align: center;
+      margin: auto;
+      max-width: 600px;
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    }
+    .musica-imagen {
+      width: 200px;
+      height: 200px;
+      background: #222;
+      margin: 10px auto;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #aaa;
+    }
+    .oculto { display: none; }
+
+    /* 📱 --- RESPONSIVE --- */
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .juego-detalle {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .juego-img img {
+        width: 100%;
+        max-width: 320px;
+        height: auto; /* ahora se ajusta sin deformarse */
+      }
+      .juego-texto {
+        width: 100%;
+        margin-top: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="header-text">Bienvenidos a mi proyecto</span>
+  </div>
+
+  <div class="main">
+    <div class="sidebar">
+      <div>
+        <div class="sidebar-header">Menú</div>
+
+        <!-- 🔹 MENÚ PRINCIPAL -->
+        <div id="menu-principal" class="menu">
+          <button onclick="mostrarSubmenu('juegos')">Juegos</button>
+          <button onclick="mostrarSubmenu('musica')">Música</button>
+          <a href="http://127.0.0.1:5500/2pagina4.html" style="text-decoration:none;"><button>Sobre mí</button></a>
+        </div>
+
+        <!-- 🔹 SUBMENÚ JUEGOS -->
+        <div id="submenu-juegos" class="submenu oculto">
+          <button onclick="mostrarCategoria('anime')">Anime</button>
+          <button onclick="mostrarCategoria('carreras')">Carreras</button>
+          <button onclick="mostrarCategoria('deportes')">Deportes</button>
+          <button onclick="mostrarCategoria('aventura')">Aventura</button>
+        </div>
+
+        <!-- 🔹 CATEGORÍA ANIME -->
+        <div id="submenu-anime" class="submenu oculto">
+          <button onclick="mostrarJuego('Solo Leveling',5,'imagenes/jimwho.png','Historia de Sung Jin-Woo: comienza como el cazador más débil y, tras despertar un misterioso sistema de poder, emprende una transformación imparable. Explora mazmorras llenas de enemigos y jefes, mejora habilidades únicas y domina un árbol de progresión que recompensa la estrategia y el riesgo. Acción intensa, botín emocionante y un crescendo narrativo que muestra la subida desde la ruina hasta la leyenda.')">Solo Leveling</button>
+          <button onclick="mostrarJuego('Jujutsu Kaisen',4,'imagenes/satoru.png','Sumérgete en el mundo de hechiceros y maldiciones: controla a varios personajes con técnicas y energías malditas. El combate combina ataques cuerpo a cuerpo, habilidades especiales y gestión de energía para resolver enfrentamientos únicos. Completa misiones, libera sellos y enfrenta maldiciones crecientes mientras la trama entrelaza acción y momentos dramáticos.')">Jujutsu Kaisen</button>
+          <button onclick="mostrarJuego('Dragon Ball Z',5,'imagenes/goku.png','Revive la épica saga Z: combates a alta velocidad, transformaciones icónicas y encuentros contra enemigos legendarios. El juego ofrece peleas espectaculares, combos, técnicas de ki y momentos narrativos que recrean escenas memorables del anime. Ideal para quien busca acción pura, sensación de poder y una experiencia nostálgica con progresión de personajes.')">Dragon Ball Z</button>
+          <button onclick="mostrarJuego('Bell Cranel',3,'imagenes/bell.png','Acompaña a Bell en su crecimiento como aventurero dentro de mazmorras llenas de peligros y tesoros. Mezcla combate ágil con elementos de rol: mejora equipo, sube estadísticas y conoce a personajes clave del mundo de DanMachi. Historia con toques de aventura y relaciones entre personajes que enriquecen la experiencia.')">Bell Cranel</button>
+        </div>
+
+        <!-- 🔹 CATEGORÍA CARRERAS -->
+        <div id="submenu-carreras" class="submenu oculto">
+          <button onclick="mostrarJuego('Need for Speed',5,'nfs.jpg','Carreras callejeras llenas de adrenalina y persecuciones policiales.')">Need for Speed</button>
+          <button onclick="mostrarJuego('Gran Turismo',4,'gt.jpg','El simulador más realista de conducción, con autos y circuitos oficiales.')">Gran Turismo</button>
+          <button onclick="mostrarJuego('Mario Kart',5,'mariokart.jpg','Divertidas carreras con Mario y compañía, usando poderes y objetos especiales.')">Mario Kart</button>
+          <button onclick="mostrarJuego('F1 Racing',4,'f1.jpg','Compite en la Fórmula 1 con coches y pilotos oficiales.')">F1 Racing</button>
+        </div>
+
+        <!-- 🔹 CATEGORÍA DEPORTES -->
+        <div id="submenu-deportes" class="submenu oculto">
+          <button onclick="mostrarJuego('FIFA 23',5,'fifa.jpg','El simulador de fútbol más popular con gráficos realistas y modos online.')">FIFA 23</button>
+          <button onclick="mostrarJuego('NBA 2K23',4,'nba.jpg','Baloncesto con realismo extremo y modos de carrera completos.')">NBA 2K23</button>
+          <button onclick="mostrarJuego('PES 2023',4,'pes.jpg','Otra alternativa al fútbol con estilo propio y jugabilidad fluida.')">PES 2023</button>
+          <button onclick="mostrarJuego('Tony Hawk Pro Skater',3,'tony.jpg','Patina y haz trucos imposibles con los mejores skaters del mundo.')">Tony Hawk</button>
+        </div>
+
+        <!-- 🔹 CATEGORÍA AVENTURA -->
+        <div id="submenu-aventura" class="submenu oculto">
+          <button onclick="mostrarJuego('Zelda: Breath of the Wild',5,'zelda.jpg','Explora libremente el mundo de Hyrule en una de las mejores aventuras jamás hechas.')">Zelda BOTW</button>
+          <button onclick="mostrarJuego('Uncharted 4',5,'uncharted.jpg','La última gran aventura de Nathan Drake en busca de tesoros legendarios.')">Uncharted 4</button>
+          <button onclick="mostrarJuego('Tomb Raider',4,'lara.jpg','Acompaña a Lara Croft en su reinicio lleno de acción y misterio.')">Tomb Raider</button>
+          <button onclick="mostrarJuego('The Last of Us',5,'tlou.jpg','Sobrevive en un mundo post-apocalíptico con Joel y Ellie.')">The Last of Us</button>
+        </div>
+
+        <!-- 🔹 SUBMENÚ MÚSICA -->
+        <div id="submenu-musica" class="submenu oculto">
+          <button onclick="mostrarMusica('Bohemian Rhapsody','Queen','bohemian.jpg','bohemian.mp3')">Bohemian Rhapsody</button>
+          <button onclick="mostrarMusica('Billie Jean','Michael Jackson','billie.jpg','billie.mp3')">Billie Jean</button>
+          <button onclick="mostrarMusica('Blue Bird','Ikimono Gakari','bluebird.jpg','bluebird.mp3')">Blue Bird (Naruto)</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button onclick="regresar()">Regresar</button>
+      </div>
+    </div>
+
+    <div class="content" id="contenido"></div>
+  </div>
+
+  <script>
+    let historial = [];
+
+    function mostrarSubmenu(seccion) {
+      historial.push(seccion);
+      document.querySelectorAll(".menu, .submenu").forEach(el => el.classList.add("oculto"));
+      if (seccion === "juegos") document.getElementById("submenu-juegos").classList.remove("oculto");
+      if (seccion === "musica") document.getElementById("submenu-musica").classList.remove("oculto");
+      document.getElementById("contenido").innerHTML = "";
+    }
+
+    function mostrarCategoria(categoria) {
+      historial.push(categoria);
+      document.querySelectorAll(".submenu").forEach(el => el.classList.add("oculto"));
+      if (document.getElementById("submenu-" + categoria)) document.getElementById("submenu-" + categoria).classList.remove("oculto");
+      document.getElementById("contenido").innerHTML = "";
+    }
+
+    function mostrarJuego(nombre, estrellas, img, desc) {
+      const cont = document.getElementById("contenido");
+      let stars = "";
+      for (let i=0;i<estrellas;i++) stars += "⭐";
+      cont.innerHTML = `
+        <div class="juego-detalle">
+          <div class="juego-img">
+            <img src="${img}" alt="${nombre}">
+            <div class="estrellas">${stars}</div>
+          </div>
+          <div class="juego-texto">
+            <h2>${nombre}</h2>
+            <p style="white-space: pre-line;">${desc}</p>
+          </div>
+        </div>`;
+    }
+
+    function mostrarMusica(nombre, artista, img, audio) {
+      const cont = document.getElementById("contenido");
+      cont.innerHTML = `
+        <div class="musica-detalle">
+          <div class="musica-imagen">
+            <img src="${img}" alt="${nombre}" style="width:100%; height:100%; border-radius:12px;">
+          </div>
+          <h2>${nombre}</h2>
+          <p>${artista}</p>
+          <audio controls style="width:100%;">
+            <source src="${audio}" type="audio/mpeg">
+            Tu navegador no soporta audio.
+          </audio>
+        </div>`;
+    }
+
+    function regresar() {
+      if (historial.length>0) historial.pop();
+      let anterior = historial.pop();
+      document.querySelectorAll(".menu, .submenu").forEach(el => el.classList.add("oculto"));
+      if (!anterior) document.getElementById("menu-principal").classList.remove("oculto");
+      else {
+        if (anterior === "juegos") document.getElementById("submenu-juegos").classList.remove("oculto");
+        if (anterior === "musica") document.getElementById("submenu-musica").classList.remove("oculto");
+        if (document.getElementById("submenu-"+anterior)) document.getElementById("submenu-"+anterior).classList.remove("oculto");
+      }
+      document.getElementById("contenido").innerHTML = "";
+    }
+  </script>
+</body>
+</html>
